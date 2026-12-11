@@ -19,8 +19,10 @@ try {
   Move-Item -LiteralPath $stage -Destination $target
   $shim = Join-Path $binRoot 'bbs.cmd'
   Set-Content -LiteralPath $shim -Encoding Ascii -Value "@echo off`r`nnode `"$target\src\cli.mjs`" %*`r`n"
-  $userPath = [Environment]::GetEnvironmentVariable('Path','User')
-  if (($userPath -split ';') -notcontains $binRoot) { [Environment]::SetEnvironmentVariable('Path',(($userPath.TrimEnd(';')+';'+$binRoot).TrimStart(';')),'User') }
+  if (-not $env:BBS_NO_PATH_UPDATE) {
+    $userPath = [Environment]::GetEnvironmentVariable('Path','User')
+    if (($userPath -split ';') -notcontains $binRoot) { [Environment]::SetEnvironmentVariable('Path',(($userPath.TrimEnd(';')+';'+$binRoot).TrimStart(';')),'User') }
+  }
   if (Test-Path -LiteralPath $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
   Write-Host 'BBS installed for this Windows user. Open a new terminal and run: bbs help'
 } catch {

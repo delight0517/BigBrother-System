@@ -10,7 +10,7 @@ Windows PowerShell (after this repository is published):
 irm https://raw.githubusercontent.com/delight0517/BigBrother-System/main/setup.ps1 | iex
 ```
 
-Installs into the current user's LocalAppData without administrator rights. Requires Git and Node.js 22.12 or later. Task data stays under the user's LocalAppData BBS directory.
+Installs into the current user's LocalAppData without administrator rights. Requires Git and Node.js 22.12 or later. Task data stays under the user's LocalAppData BBS directory. Set `BBS_NO_PATH_UPDATE=1` before running the script to install without changing the user's PATH.
 
 ## Tasks and takeover
 
@@ -39,6 +39,6 @@ bbs integrate --root . --patch .bbs/review/timer.patch
 git diff --cached
 ```
 
-See [CHANGESETS.md](CHANGESETS.md). Run `npm test` for focused checks. This standalone OSS implementation is an initial local BBS edition; it is not yet a replacement for the installed BigBrother authority service.
+See [CHANGESETS.md](CHANGESETS.md). Run `npm test` for focused checks. Tests cover handoff, path conflicts, and selecting an individual diff hunk. This standalone OSS implementation is an initial local BBS edition; it is not yet a replacement for the installed BigBrother authority service.
 
 MIT licensed.
