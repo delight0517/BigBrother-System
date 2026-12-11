@@ -1,0 +1,1 @@
+{"name":"bigbrother-system","version":"0.1.0","private":false,"type":"module","description":"Task ownership, handoff, and feature-scoped change capsules for collaborative coding agents.","license":"MIT","engines":{"node":">=22.12"},"bin":{"bbs":"./src/cli.mjs"},"scripts":{"test":"node --test"}}

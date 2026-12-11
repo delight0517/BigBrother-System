@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+# Local BBS task metadata can include workspace paths and agent session IDs.
+task-notes/
